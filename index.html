@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Listen | Neon Magic</title>
+<title>NEON MAGIC | Music</title>
 
 <style>
 * {
@@ -17,7 +17,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 25px 18px;
+  padding: 30px 18px;
   font-family: Tahoma, Arial, sans-serif;
   color: white;
   background:
@@ -31,30 +31,7 @@ body {
   text-align: center;
 }
 
-.instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 19px;
-  margin-bottom: 35px;
-  border: 1px solid #76528d;
-  border-radius: 30px;
-  background: rgba(255,255,255,0.05);
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: 0.3s;
-}
-
-.instagram:hover {
-  background: #7541a0;
-  transform: translateY(-2px);
-}
-
-.instagram-icon {
-  width: 21px;
-  height: 21px;
-}
+/* MUSIC SECTION - TOP */
 
 .art {
   width: 215px;
@@ -83,33 +60,69 @@ h1 {
 .artist {
   font-size: 14px;
   color: #b9a7c6;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
 audio {
   width: 100%;
   height: 48px;
-  margin-bottom: 28px;
+  margin-bottom: 42px;
   filter: invert(1) hue-rotate(180deg);
 }
 
-.message {
-  font-size: 16px;
-  line-height: 2.2;
-  color: #e7d8ef;
-  padding: 17px 12px;
-  border-radius: 15px;
-  background: rgba(255,255,255,0.045);
-  border: 1px solid rgba(255,255,255,0.08);
+/* BRAND SECTION - BELOW PLAYER */
+
+.brand {
+  direction: ltr;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+  color: #f4dfff;
+  text-shadow: 0 0 18px rgba(194, 118, 255, 0.5);
 }
 
-.footer {
-  margin-top: 35px;
-  color: #81738c;
-  font-size: 12px;
+/* INSTAGRAM */
+
+.instagram {
   direction: ltr;
-  letter-spacing: 2px;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 21px;
+  border: 1px solid #76528d;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.05);
+  color: white;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  transition: 0.3s;
 }
+
+.instagram:hover {
+  background: #7541a0;
+  transform: translateY(-2px);
+}
+
+.instagram-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* PERSIAN MESSAGE */
+
+.message {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 2;
+  color: #e7d8ef;
+  direction: rtl;
+}
+
 </style>
 </head>
 
@@ -117,20 +130,7 @@ audio {
 
 <div class="container">
 
-  <a class="instagram"
-     href="https://www.instagram.com/neon._.magic/"
-     target="_blank"
-     rel="noopener noreferrer">
-
-    <svg class="instagram-icon" viewBox="0 0 24 24"
-         fill="none" stroke="currentColor" stroke-width="1.8">
-      <rect x="3" y="3" width="18" height="18" rx="5"/>
-      <circle cx="12" cy="12" r="4"/>
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
-    </svg>
-
-    @neon._.magic
-  </a>
+  <!-- MUSIC AT THE TOP -->
 
   <div class="art">
     <span>♫</span>
@@ -145,12 +145,36 @@ audio {
     مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
   </audio>
 
-  <div class="message">
-    برای دیدن طرح های جذاب دیگر به پیج ما سر بزنید!
-  </div>
+  <!-- BRAND BELOW THE PLAYER -->
 
-  <div class="footer">
-    NEON MAGIC
+  <div class="brand">NEON MAGIC</div>
+
+  <!-- INSTAGRAM -->
+
+  <a class="instagram"
+     href="https://www.instagram.com/neon._.magic/"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <svg class="instagram-icon"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8">
+
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+
+    </svg>
+
+    <span>@neon._.magic</span>
+  </a>
+
+  <!-- PERSIAN TEXT -->
+
+  <div class="message">
+    دیگر آثار جذاب ما داخل پیج👆
   </div>
 
 </div>
