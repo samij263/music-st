@@ -19,7 +19,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px 20px;
+  padding: 30px 20px;
   font-family: Tahoma, Arial, sans-serif;
   color: white;
 
@@ -34,13 +34,13 @@ body {
   text-align: center;
 }
 
-/* MUSIC ART */
+/* ALBUM ART */
 
 .art {
-  width: 215px;
-  height: 215px;
-  margin: 0 auto 27px;
-  border-radius: 25px;
+  width: 155px;
+  height: 155px;
+  margin: 0 auto 23px;
+  border-radius: 23px;
 
   background: linear-gradient(
     135deg,
@@ -53,12 +53,12 @@ body {
   align-items: center;
   justify-content: center;
 
-  box-shadow: 0 15px 55px rgba(151, 88, 185, 0.25);
+  box-shadow: 0 12px 40px rgba(151, 88, 185, 0.23);
   border: 1px solid rgba(255,255,255,0.13);
 }
 
 .art span {
-  font-size: 75px;
+  font-size: 60px;
   opacity: 0.9;
 }
 
@@ -71,12 +71,12 @@ h1 {
 }
 
 .artist {
-  font-size: 14px;
+  font-size: 15px;
   color: #b9a7c6;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
-/* CUSTOM AUDIO PLAYER */
+/* MUSIC PLAYER */
 
 .player {
   width: 100%;
@@ -85,13 +85,15 @@ h1 {
 
   background: rgba(255,255,255,0.045);
   border: 1px solid rgba(255,255,255,0.09);
+
   margin-bottom: 38px;
 }
 
 .play-button {
   width: 76px;
   height: 76px;
-  margin: 0 auto 23px;
+  margin: 0 auto 25px;
+
   border: none;
   border-radius: 50%;
 
@@ -102,14 +104,12 @@ h1 {
   background: linear-gradient(135deg, #a855f7, #ec4899);
   color: white;
 
-  font-size: 30px;
-  cursor: pointer;
-
   box-shadow:
-    0 0 20px rgba(168,85,247,0.4),
-    0 0 35px rgba(236,72,153,0.2);
+    0 0 22px rgba(168,85,247,0.48),
+    0 0 38px rgba(236,72,153,0.25);
 
-  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  transition: transform 0.2s;
 }
 
 .play-button:active {
@@ -117,27 +117,47 @@ h1 {
 }
 
 .play-button svg {
-  width: 30px;
-  height: 30px;
+  width: 31px;
+  height: 31px;
   fill: white;
 }
 
-.progress-container {
+/* WAVEFORM */
+
+.waveform {
   width: 100%;
-  height: 6px;
-  background: rgba(255,255,255,0.16);
-  border-radius: 10px;
-  cursor: pointer;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+
   direction: ltr;
-  overflow: hidden;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
 }
 
-.progress {
-  width: 0%;
-  height: 100%;
-  border-radius: 10px;
+.wave-bar {
+  flex: 1;
+  min-width: 1px;
+  max-width: 4px;
+  height: var(--bar-height);
 
-  background: linear-gradient(90deg, #a855f7, #ec4899);
+  border-radius: 5px;
+
+  background: rgba(255,255,255,0.22);
+  transition: background 0.12s linear;
+}
+
+.wave-bar.played {
+  background: linear-gradient(
+    to top,
+    #a855f7,
+    #ec4899
+  );
+
+  box-shadow: 0 0 7px rgba(236,72,153,0.3);
 }
 
 .time-row {
@@ -151,83 +171,118 @@ h1 {
   font-family: Arial, sans-serif;
 }
 
-/* INSTAGRAM */
+/* INSTAGRAM GLASS BUTTON */
+
+.instagram-wrapper {
+  display: inline-block;
+  position: relative;
+  padding: 2px;
+  border-radius: 40px;
+  isolation: isolate;
+}
+
+.instagram-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    #a855f7,
+    #ec4899,
+    #ff76c8,
+    #8b5cf6,
+    #ec4899,
+    #a855f7
+  );
+
+  animation: rotateGradient 4s linear infinite;
+  z-index: -1;
+
+  filter: blur(1px);
+}
 
 .instagram {
   direction: ltr;
+
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
 
-  padding: 13px 24px;
+  padding: 15px 27px;
+  border-radius: 38px;
 
-  border: 1px solid rgba(194,118,255,0.55);
-  border-radius: 35px;
+  background: rgba(27, 19, 39, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 
-  background: rgba(255,255,255,0.045);
   color: white;
-
   text-decoration: none;
+
   font-family: Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 600;
 
   box-shadow:
-    0 0 12px rgba(168,85,247,0.22),
-    0 0 25px rgba(236,72,153,0.10);
+    inset 0 0 15px rgba(255,255,255,0.06),
+    0 0 20px rgba(236,72,153,0.22);
 
-  animation: neonGlow 3s ease-in-out infinite;
-  transition: background 0.3s;
+  transition: transform 0.25s, background 0.25s;
 }
 
 .instagram:hover {
-  background: rgba(168,85,247,0.18);
+  transform: translateY(-2px);
+  background: rgba(63, 37, 77, 0.95);
 }
 
 .instagram-icon {
-  width: 22px;
-  height: 22px;
+  width: 25px;
+  height: 25px;
   flex-shrink: 0;
 }
 
-@keyframes neonGlow {
-  0%, 100% {
-    box-shadow:
-      0 0 10px rgba(168,85,247,0.20),
-      0 0 18px rgba(236,72,153,0.08);
+@keyframes rotateGradient {
+  from {
+    --angle: 0deg;
   }
+  to {
+    --angle: 360deg;
+  }
+}
 
-  50% {
-    box-shadow:
-      0 0 17px rgba(168,85,247,0.42),
-      0 0 30px rgba(236,72,153,0.20);
-  }
+/* REGISTER CUSTOM ANGLE FOR SMOOTH ROTATION */
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 /* PERSIAN MESSAGE */
 
 .message {
-  margin-top: 19px;
-  font-size: 15px;
+  margin-top: 23px;
+  font-size: 19px;
   line-height: 2;
-  color: #e7d8ef;
+  color: #f0dffb;
   direction: rtl;
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .instagram {
+  .instagram-wrapper::before {
     animation: none;
   }
 
-  .play-button {
+  .play-button,
+  .instagram {
     transition: none;
   }
 }
-
 </style>
 </head>
 
@@ -241,16 +296,17 @@ h1 {
     <span>♫</span>
   </div>
 
-  <!-- SONG INFORMATION -->
+  <!-- SONG INFO -->
 
   <h1>Age Ye Rooz</h1>
   <div class="artist">Faramarz Aslani</div>
 
-  <!-- CUSTOM PLAYER -->
+  <!-- MUSIC PLAYER -->
 
   <div class="player">
 
-    <button class="play-button" id="playButton"
+    <button class="play-button"
+            id="playButton"
             aria-label="Play song">
 
       <svg id="playIcon" viewBox="0 0 24 24">
@@ -259,8 +315,14 @@ h1 {
 
     </button>
 
-    <div class="progress-container" id="progressContainer">
-      <div class="progress" id="progress"></div>
+    <div class="waveform"
+         id="waveform"
+         role="slider"
+         tabindex="0"
+         aria-label="Song progress"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0">
     </div>
 
     <div class="time-row">
@@ -272,27 +334,31 @@ h1 {
 
   <!-- INSTAGRAM -->
 
-  <a class="instagram"
-     href="https://www.instagram.com/neon._.magic/"
-     target="_blank"
-     rel="noopener noreferrer">
+  <div class="instagram-wrapper">
 
-    <svg class="instagram-icon"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.8">
+    <a class="instagram"
+       href="https://www.instagram.com/neon._.magic/"
+       target="_blank"
+       rel="noopener noreferrer">
 
-      <rect x="3" y="3" width="18" height="18" rx="5"/>
-      <circle cx="12" cy="12" r="4"/>
-      <circle cx="17.5" cy="6.5" r="1"
-              fill="currentColor"/>
+      <svg class="instagram-icon"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8">
 
-    </svg>
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1"
+                fill="currentColor"/>
 
-    <span>@neon._.magic</span>
+      </svg>
 
-  </a>
+      <span>@neon._.magic</span>
+
+    </a>
+
+  </div>
 
   <!-- PERSIAN TEXT -->
 
@@ -302,7 +368,7 @@ h1 {
 
 </div>
 
-<!-- AUDIO FILE -->
+<!-- AUDIO -->
 
 <audio id="audio" preload="metadata">
   <source
@@ -315,10 +381,29 @@ h1 {
 const audio = document.getElementById("audio");
 const playButton = document.getElementById("playButton");
 const playIcon = document.getElementById("playIcon");
-const progress = document.getElementById("progress");
-const progressContainer = document.getElementById("progressContainer");
+const waveform = document.getElementById("waveform");
 const currentTime = document.getElementById("currentTime");
 const duration = document.getElementById("duration");
+
+const BAR_COUNT = 64;
+const bars = [];
+
+/* CREATE LIGHTWEIGHT WAVEFORM */
+
+for (let i = 0; i < BAR_COUNT; i++) {
+  const bar = document.createElement("div");
+
+  const height =
+    15 + Math.abs(Math.sin(i * 0.65)) * 28;
+
+  bar.className = "wave-bar";
+  bar.style.setProperty("--bar-height", height + "px");
+
+  waveform.appendChild(bar);
+  bars.push(bar);
+}
+
+/* TIME FORMAT */
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
@@ -329,15 +414,20 @@ function formatTime(seconds) {
   return minutes + ":" + String(remaining).padStart(2, "0");
 }
 
+/* PLAY / PAUSE ICON */
+
 function updatePlayIcon() {
   if (audio.paused) {
     playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
     playButton.setAttribute("aria-label", "Play song");
   } else {
-    playIcon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+    playIcon.innerHTML =
+      '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
     playButton.setAttribute("aria-label", "Pause song");
   }
 }
+
+/* PLAY BUTTON */
 
 playButton.addEventListener("click", async () => {
   if (audio.paused) {
@@ -351,34 +441,79 @@ playButton.addEventListener("click", async () => {
   }
 });
 
+/* UPDATE WAVEFORM */
+
+function updateWaveform() {
+  if (!audio.duration || !Number.isFinite(audio.duration)) return;
+
+  const percentage = audio.currentTime / audio.duration;
+  const playedBars = Math.floor(percentage * BAR_COUNT);
+
+  bars.forEach((bar, index) => {
+    bar.classList.toggle("played", index < playedBars);
+  });
+
+  waveform.setAttribute(
+    "aria-valuenow",
+    String(Math.round(percentage * 100))
+  );
+}
+
+/* UPDATE TIME */
+
 audio.addEventListener("loadedmetadata", () => {
   duration.textContent = formatTime(audio.duration);
 });
 
 audio.addEventListener("timeupdate", () => {
   currentTime.textContent = formatTime(audio.currentTime);
-
-  if (audio.duration) {
-    const percentage = (audio.currentTime / audio.duration) * 100;
-    progress.style.width = percentage + "%";
-  }
+  updateWaveform();
 });
 
 audio.addEventListener("play", updatePlayIcon);
 audio.addEventListener("pause", updatePlayIcon);
-audio.addEventListener("ended", updatePlayIcon);
+audio.addEventListener("ended", () => {
+  updatePlayIcon();
+  updateWaveform();
+});
 
-progressContainer.addEventListener("click", (event) => {
-  if (!audio.duration) return;
+/* SEEK USING CLICK OR TOUCH */
 
-  const rect = progressContainer.getBoundingClientRect();
+function seekFromPosition(clientX) {
+  if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+  const rect = waveform.getBoundingClientRect();
 
   const percentage = Math.max(
     0,
-    Math.min(1, (event.clientX - rect.left) / rect.width)
+    Math.min(1, (clientX - rect.left) / rect.width)
   );
 
   audio.currentTime = percentage * audio.duration;
+}
+
+waveform.addEventListener("click", (event) => {
+  seekFromPosition(event.clientX);
+});
+
+/* KEYBOARD SEEKING */
+
+waveform.addEventListener("keydown", (event) => {
+  if (!Number.isFinite(audio.duration)) return;
+
+  if (event.key === "ArrowRight") {
+    audio.currentTime = Math.min(
+      audio.duration,
+      audio.currentTime + 5
+    );
+  }
+
+  if (event.key === "ArrowLeft") {
+    audio.currentTime = Math.max(
+      0,
+      audio.currentTime - 5
+    );
+  }
 });
 
 </script>
