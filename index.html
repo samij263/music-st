@@ -116,6 +116,11 @@ h1 {
   transform: scale(0.92);
 }
 
+.play-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .play-button svg {
   width: 31px;
   height: 31px;
@@ -136,6 +141,11 @@ h1 {
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;
+}
+
+.waveform.disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .wave-bar {
@@ -253,8 +263,6 @@ h1 {
   }
 }
 
-/* REGISTER CUSTOM ANGLE FOR SMOOTH ROTATION */
-
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -269,6 +277,16 @@ h1 {
   line-height: 2;
   color: #f0dffb;
   direction: rtl;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+  display: none;
+  color: #f0a4c7;
+  font-size: 14px;
+  margin: 15px 0;
+  line-height: 1.8;
 }
 
 /* REDUCED MOTION */
@@ -296,10 +314,12 @@ h1 {
     <span>♫</span>
   </div>
 
-  <!-- SONG INFO -->
+  <!-- DYNAMIC SONG INFO -->
 
-  <h1>Age Ye Rooz</h1>
-  <div class="artist">Faramarz Aslani</div>
+  <h1 id="songTitle">در حال بارگذاری...</h1>
+  <div class="artist" id="songArtist"></div>
+
+  <div class="error-message" id="errorMessage"></div>
 
   <!-- MUSIC PLAYER -->
 
@@ -307,7 +327,8 @@ h1 {
 
     <button class="play-button"
             id="playButton"
-            aria-label="Play song">
+            aria-label="Play song"
+            disabled>
 
       <svg id="playIcon" viewBox="0 0 24 24">
         <path d="M8 5v14l11-7z"/>
@@ -315,7 +336,7 @@ h1 {
 
     </button>
 
-    <div class="waveform"
+    <div class="waveform disabled"
          id="waveform"
          role="slider"
          tabindex="0"
@@ -323,6 +344,7 @@ h1 {
          aria-valuemin="0"
          aria-valuemax="100"
          aria-valuenow="0">
+
     </div>
 
     <div class="time-row">
@@ -370,13 +392,11 @@ h1 {
 
 <!-- AUDIO -->
 
-<audio id="audio" preload="metadata">
-  <source
-    src="Faramarz%20Aslani%20Age%20Ye%20Rooz.mp3"
-    type="audio/mpeg">
-</audio>
+<audio id="audio" preload="metadata"></audio>
 
 <script>
+
+/* ELEMENTS */
 
 const audio = document.getElementById("audio");
 const playButton = document.getElementById("playButton");
@@ -385,102 +405,263 @@ const waveform = document.getElementById("waveform");
 const currentTime = document.getElementById("currentTime");
 const duration = document.getElementById("duration");
 
+const songTitle = document.getElementById("songTitle");
+const songArtist = document.getElementById("songArtist");
+const errorMessage = document.getElementById("errorMessage");
+
 const BAR_COUNT = 64;
 const bars = [];
 
-/* CREATE LIGHTWEIGHT WAVEFORM */
+let songLoaded = false;
+
+/* LOAD SONG FROM DATABASE */
+
+async function loadSong() {
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const id = params.get("id") || "faramarz-age-ye-rooz";
+
+  try {
+
+    const response = await fetch("./songs.json");
+
+    if (!response.ok) {
+      throw new Error("Database unavailable");
+    }
+
+    const songs = await response.json();
+
+    if (!Array.isArray(songs)) {
+      throw new Error("Invalid database format");
+    }
+
+    const song = songs.find(item => item.id === id);
+
+    if (!song) {
+      throw new Error("Song not found");
+    }
+
+    if (!song.file || !song.title || !song.artist) {
+      throw new Error("Incomplete song information");
+    }
+
+    // UPDATE SONG INFORMATION
+
+    songTitle.textContent = song.title;
+    songArtist.textContent = song.artist;
+
+    document.title = song.artist + " - " + song.title;
+
+    // LOAD AUDIO FILE
+
+    audio.src = song.file.split("/").map(
+      part => encodeURIComponent(part)
+    ).join("/");
+
+    audio.load();
+
+    songLoaded = true;
+    playButton.disabled = false;
+    waveform.classList.remove("disabled");
+
+  } catch (error) {
+
+    console.error("Song loading error:", error);
+
+    songLoaded = false;
+
+    songTitle.textContent = "آهنگ پیدا نشد";
+
+    songArtist.textContent = "لطفاً لینک را بررسی کنید";
+
+    errorMessage.textContent =
+      "این آهنگ در حال حاضر در دسترس نیست.";
+
+    errorMessage.style.display = "block";
+
+    playButton.disabled = true;
+    waveform.classList.add("disabled");
+
+  }
+
+}
+
+/* CREATE WAVEFORM */
 
 for (let i = 0; i < BAR_COUNT; i++) {
+
   const bar = document.createElement("div");
 
   const height =
     15 + Math.abs(Math.sin(i * 0.65)) * 28;
 
   bar.className = "wave-bar";
-  bar.style.setProperty("--bar-height", height + "px");
+
+  bar.style.setProperty(
+    "--bar-height",
+    height + "px"
+  );
 
   waveform.appendChild(bar);
+
   bars.push(bar);
+
 }
 
 /* TIME FORMAT */
 
 function formatTime(seconds) {
+
   if (!Number.isFinite(seconds)) return "0:00";
 
   const minutes = Math.floor(seconds / 60);
+
   const remaining = Math.floor(seconds % 60);
 
-  return minutes + ":" + String(remaining).padStart(2, "0");
+  return minutes + ":" +
+    String(remaining).padStart(2, "0");
+
 }
 
 /* PLAY / PAUSE ICON */
 
 function updatePlayIcon() {
+
   if (audio.paused) {
-    playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-    playButton.setAttribute("aria-label", "Play song");
+
+    playIcon.innerHTML =
+      '<path d="M8 5v14l11-7z"/>';
+
+    playButton.setAttribute(
+      "aria-label",
+      "Play song"
+    );
+
   } else {
+
     playIcon.innerHTML =
       '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
-    playButton.setAttribute("aria-label", "Pause song");
+
+    playButton.setAttribute(
+      "aria-label",
+      "Pause song"
+    );
+
   }
+
 }
 
 /* PLAY BUTTON */
 
 playButton.addEventListener("click", async () => {
+
+  if (!songLoaded) return;
+
   if (audio.paused) {
+
     try {
+
       await audio.play();
+
     } catch (error) {
+
       console.error("Audio playback failed:", error);
+
+      errorMessage.textContent =
+        "پخش آهنگ امکان پذیر نیست.";
+
+      errorMessage.style.display = "block";
+
     }
+
   } else {
+
     audio.pause();
+
   }
+
 });
 
 /* UPDATE WAVEFORM */
 
 function updateWaveform() {
-  if (!audio.duration || !Number.isFinite(audio.duration)) return;
 
-  const percentage = audio.currentTime / audio.duration;
-  const playedBars = Math.floor(percentage * BAR_COUNT);
+  if (!audio.duration ||
+      !Number.isFinite(audio.duration)) return;
+
+  const percentage =
+    audio.currentTime / audio.duration;
+
+  const playedBars =
+    Math.floor(percentage * BAR_COUNT);
 
   bars.forEach((bar, index) => {
-    bar.classList.toggle("played", index < playedBars);
+
+    bar.classList.toggle(
+      "played",
+      index < playedBars
+    );
+
   });
 
   waveform.setAttribute(
     "aria-valuenow",
     String(Math.round(percentage * 100))
   );
+
 }
 
 /* UPDATE TIME */
 
 audio.addEventListener("loadedmetadata", () => {
+
   duration.textContent = formatTime(audio.duration);
+
 });
 
 audio.addEventListener("timeupdate", () => {
-  currentTime.textContent = formatTime(audio.currentTime);
+
+  currentTime.textContent =
+    formatTime(audio.currentTime);
+
   updateWaveform();
+
 });
 
 audio.addEventListener("play", updatePlayIcon);
+
 audio.addEventListener("pause", updatePlayIcon);
+
 audio.addEventListener("ended", () => {
+
   updatePlayIcon();
   updateWaveform();
+
+});
+
+/* AUDIO ERROR */
+
+audio.addEventListener("error", () => {
+
+  if (!songLoaded) return;
+
+  errorMessage.textContent =
+    "فایل صوتی بارگذاری نشد.";
+
+  errorMessage.style.display = "block";
+
 });
 
 /* SEEK USING CLICK OR TOUCH */
 
 function seekFromPosition(clientX) {
-  if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+  if (!songLoaded ||
+      !Number.isFinite(audio.duration) ||
+      audio.duration <= 0) return;
 
   const rect = waveform.getBoundingClientRect();
 
@@ -489,32 +670,51 @@ function seekFromPosition(clientX) {
     Math.min(1, (clientX - rect.left) / rect.width)
   );
 
-  audio.currentTime = percentage * audio.duration;
+  audio.currentTime =
+    percentage * audio.duration;
+
 }
 
 waveform.addEventListener("click", (event) => {
+
   seekFromPosition(event.clientX);
+
 });
 
 /* KEYBOARD SEEKING */
 
 waveform.addEventListener("keydown", (event) => {
-  if (!Number.isFinite(audio.duration)) return;
+
+  if (!songLoaded ||
+      !Number.isFinite(audio.duration)) return;
 
   if (event.key === "ArrowRight") {
+
+    event.preventDefault();
+
     audio.currentTime = Math.min(
       audio.duration,
       audio.currentTime + 5
     );
+
   }
 
   if (event.key === "ArrowLeft") {
+
+    event.preventDefault();
+
     audio.currentTime = Math.max(
       0,
       audio.currentTime - 5
     );
+
   }
+
 });
+
+/* INITIALIZE */
+
+loadSong();
 
 </script>
 
