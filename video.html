@@ -40,7 +40,7 @@ body {
   isolation: isolate;
   width: 100%;
   aspect-ratio: 1 / 1;
-  margin: 0 auto 24px;
+  margin: 0 auto 30px;
   padding: 4px;
   border-radius: 24px;
   overflow: hidden;
@@ -66,7 +66,7 @@ body {
     #9b42ff,
     #ff2d95
   );
-  animation: gradient-spin 7s linear infinite;
+  animation: gradient-spin 10s linear infinite;
 }
 
 .video-frame::after {
@@ -96,28 +96,13 @@ video {
   border-radius: 20px;
 }
 
-/* VIDEO INFO */
-
-h1 {
-  font-size: 22px;
-  margin: 0 0 9px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.artist {
-  font-size: 15px;
-  color: #b9a7c6;
-  margin-bottom: 30px;
-}
-
 /* ERROR MESSAGE */
 
 .error-message {
   display: none;
   color: #f0a4c7;
   font-size: 14px;
-  margin: 15px 0 24px;
+  margin: 0 0 24px;
   line-height: 1.8;
 }
 
@@ -249,10 +234,7 @@ h1 {
     </video>
   </div>
 
-  <!-- DYNAMIC VIDEO INFO -->
-
-  <h1 id="videoTitle">در حال بارگذاری ویدیو...</h1>
-  <div class="artist" id="videoArtist">برای پخش، دکمه‌ی ویدیو را لمس کنید</div>
+  <!-- ERROR MESSAGE (ONLY SHOWN WHEN VIDEO CANNOT BE PLAYED OR REACHED) -->
 
   <div class="error-message" id="errorMessage" role="status"></div>
 
@@ -288,13 +270,9 @@ h1 {
 
 <script>
 const videoElement = document.getElementById("video");
-const titleElement = document.getElementById("videoTitle");
-const artistElement = document.getElementById("videoArtist");
 const errorMessage = document.getElementById("errorMessage");
 
-function showError(title, subtitle, detail) {
-  titleElement.textContent = title;
-  artistElement.textContent = subtitle;
+function showError(detail) {
   errorMessage.textContent = detail;
   errorMessage.style.display = "block";
 }
@@ -307,11 +285,7 @@ async function loadVideo() {
   const id = new URLSearchParams(window.location.search).get("id");
 
   if (!id) {
-    showError(
-      "ویدیو پیدا نشد",
-      "لطفاً لینک را بررسی کنید",
-      "شناسه‌ی ویدیو در لینک وجود ندارد."
-    );
+    showError("شناسه‌ی ویدیو در لینک وجود ندارد.");
     return;
   }
 
@@ -333,26 +307,13 @@ async function loadVideo() {
     const item = videos.find(video => video.id === id);
 
     if (!item) {
-      showError(
-        "ویدیو پیدا نشد",
-        "لطفاً لینک را بررسی کنید",
-        "این ویدیو در حال حاضر در دسترس نیست."
-      );
+      showError("این ویدیو در حال حاضر در دسترس نیست.");
       return;
     }
 
     if (!item.file) {
-      showError(
-        "ویدیو در دسترس نیست",
-        "خطا در اطلاعات فایل",
-        "مسیر فایل ویدیو در videos.json ثبت نشده است."
-      );
+      showError("مسیر فایل ویدیو در videos.json ثبت نشده است.");
       return;
-    }
-
-    titleElement.textContent = item.title || "ویدیو";
-    if (item.artist) {
-      artistElement.textContent = item.artist;
     }
 
     document.title = (item.artist ? item.artist + " - " : "") + (item.title || "پخش ویدیو");
@@ -361,20 +322,12 @@ async function loadVideo() {
     videoElement.load();
 
     videoElement.addEventListener("error", () => {
-      showError(
-        "ویدیو در دسترس نیست",
-        "خطا در بارگذاری فایل",
-        "فایل ویدیو بارگذاری نشد. نام فایل و مسیر آن را در GitHub بررسی کنید."
-      );
+      showError("فایل ویدیو بارگذاری نشد. نام فایل و مسیر آن را در GitHub بررسی کنید.");
     }, { once: true });
 
   } catch (error) {
     console.error("Video loading error:", error);
-    showError(
-      "ویدیو پیدا نشد",
-      "لطفاً اتصال اینترنت را بررسی کنید",
-      "بارگذاری اطلاعات ویدیو ناموفق بود."
-    );
+    showError("بارگذاری اطلاعات ویدیو ناموفق بود.");
   }
 }
 
