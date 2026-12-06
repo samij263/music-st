@@ -22,7 +22,6 @@ body {
   padding: 30px 20px;
   font-family: Tahoma, Arial, sans-serif;
   color: white;
-
   background:
     radial-gradient(ellipse at top, #342044 0%, transparent 55%),
     linear-gradient(145deg, #100d18, #171321 60%, #09080e);
@@ -34,65 +33,112 @@ body {
   text-align: center;
 }
 
-/* ALBUM ART */
-
-.art {
-  width: 155px;
-  height: 155px;
-  margin: 0 auto 23px;
-  border-radius: 23px;
-
-  background: linear-gradient(
-    135deg,
-    #a45bb9,
-    #51305f,
-    #17101f
-  );
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-shadow: 0 12px 40px rgba(151, 88, 185, 0.23);
-  border: 1px solid rgba(255,255,255,0.13);
-}
-
-.art span {
-  font-size: 60px;
-  opacity: 0.9;
-}
-
-/* SONG INFO */
-
-h1 {
-  font-size: 22px;
-  margin: 0 0 9px;
-  font-weight: 600;
-}
-
-.artist {
-  font-size: 15px;
-  color: #b9a7c6;
-  margin-bottom: 26px;
-}
-
 /* MUSIC PLAYER */
 
 .player {
   width: 100%;
-  padding: 24px 20px;
-  border-radius: 22px;
+  padding: 30px 20px;
+  border-radius: 23px;
+  position: relative;
+  isolation: isolate;
 
-  background: rgba(255,255,255,0.045);
-  border: 1px solid rgba(255,255,255,0.09);
+  /* STATIC INTERIOR */
+  background: #171321;
 
+  border: 1px solid rgba(255,255,255,0.08);
   margin-bottom: 38px;
 }
+
+/* ANIMATED BORDER ONLY */
+
+.player::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 25px;
+  padding: 2px;
+
+  background: linear-gradient(
+    120deg,
+    #9333ea,
+    #ec4899,
+    #d946ef,
+    #8b5cf6,
+    #ec4899,
+    #9333ea
+  );
+
+  background-size: 300% 300%;
+  animation: playerWave 12s ease-in-out infinite;
+
+  /* CUT OUT THE CENTER */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* OUTER ANIMATED GLOW */
+
+.player::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 25px;
+  padding: 2px;
+
+  background: linear-gradient(
+    120deg,
+    #9333ea,
+    #ec4899,
+    #d946ef,
+    #8b5cf6,
+    #ec4899
+  );
+
+  background-size: 300% 300%;
+  animation: playerWave 12s ease-in-out infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  filter: blur(13px);
+  opacity: 0.48;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* GRADIENT ANIMATION */
+
+@keyframes playerWave {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* PLAY BUTTON */
 
 .play-button {
   width: 76px;
   height: 76px;
-  margin: 0 auto 25px;
+  margin: 0 auto 23px;
+  padding: 0;
 
   border: none;
   border-radius: 50%;
@@ -101,7 +147,12 @@ h1 {
   align-items: center;
   justify-content: center;
 
-  background: linear-gradient(135deg, #a855f7, #ec4899);
+  background: linear-gradient(
+    135deg,
+    #a855f7,
+    #ec4899
+  );
+
   color: white;
 
   box-shadow:
@@ -127,11 +178,29 @@ h1 {
   fill: white;
 }
 
+/* SONG INFORMATION */
+
+h1 {
+  font-size: 22px;
+  line-height: 1.7;
+  margin: 0 0 5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.artist {
+  font-size: 15px;
+  color: #c9a6d8;
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
 /* WAVEFORM */
 
 .waveform {
   width: 100%;
   height: 48px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -155,8 +224,8 @@ h1 {
   height: var(--bar-height);
 
   border-radius: 5px;
-
   background: rgba(255,255,255,0.22);
+
   transition: background 0.12s linear;
 }
 
@@ -170,6 +239,8 @@ h1 {
   box-shadow: 0 0 7px rgba(236,72,153,0.3);
 }
 
+/* TIME */
+
 .time-row {
   display: flex;
   justify-content: space-between;
@@ -181,7 +252,7 @@ h1 {
   font-family: Arial, sans-serif;
 }
 
-/* INSTAGRAM GLASS BUTTON */
+/* INSTAGRAM BUTTON */
 
 .instagram-wrapper {
   display: inline-block;
@@ -209,7 +280,6 @@ h1 {
 
   animation: rotateGradient 4s linear infinite;
   z-index: -1;
-
   filter: blur(1px);
 }
 
@@ -225,7 +295,8 @@ h1 {
   padding: 15px 27px;
   border-radius: 38px;
 
-  background: rgba(27, 19, 39, 0.88);
+  background: rgba(27,19,39,0.88);
+
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 
@@ -245,7 +316,7 @@ h1 {
 
 .instagram:hover {
   transform: translateY(-2px);
-  background: rgba(63, 37, 77, 0.95);
+  background: rgba(63,37,77,0.95);
 }
 
 .instagram-icon {
@@ -258,6 +329,7 @@ h1 {
   from {
     --angle: 0deg;
   }
+
   to {
     --angle: 360deg;
   }
@@ -292,7 +364,9 @@ h1 {
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .instagram-wrapper::before {
+  .instagram-wrapper::before,
+  .player::before,
+  .player::after {
     animation: none;
   }
 
@@ -308,22 +382,15 @@ h1 {
 
 <div class="container">
 
-  <!-- ALBUM ART -->
-
-  <div class="art">
-    <span>♫</span>
-  </div>
-
-  <!-- DYNAMIC SONG INFO -->
-
-  <h1 id="songTitle">در حال بارگذاری...</h1>
-  <div class="artist" id="songArtist"></div>
+  <!-- ERROR MESSAGE -->
 
   <div class="error-message" id="errorMessage"></div>
 
   <!-- MUSIC PLAYER -->
 
   <div class="player">
+
+    <!-- PLAY BUTTON -->
 
     <button class="play-button"
             id="playButton"
@@ -336,6 +403,13 @@ h1 {
 
     </button>
 
+    <!-- SONG INFORMATION -->
+
+    <h1 id="songTitle">در حال بارگذاری...</h1>
+    <div class="artist" id="songArtist"></div>
+
+    <!-- WAVEFORM -->
+
     <div class="waveform disabled"
          id="waveform"
          role="slider"
@@ -344,8 +418,9 @@ h1 {
          aria-valuemin="0"
          aria-valuemax="100"
          aria-valuenow="0">
-
     </div>
+
+    <!-- TIME -->
 
     <div class="time-row">
       <span id="currentTime">0:00</span>
@@ -382,7 +457,7 @@ h1 {
 
   </div>
 
-  <!-- PERSIAN TEXT -->
+  <!-- PERSIAN MESSAGE -->
 
   <div class="message">
     دیگر آثار جذاب ما داخل پیج👆
@@ -427,9 +502,9 @@ async function loadSong() {
   try {
 
     const response = await fetch(
-  "./songs.json?v=" + Date.now(),
-  { cache: "no-store" }
-);
+      "./songs.json?v=" + Date.now(),
+      { cache: "no-store" }
+    );
 
     if (!response.ok) {
       throw new Error("Database unavailable");
@@ -451,14 +526,14 @@ async function loadSong() {
       throw new Error("Incomplete song information");
     }
 
-    // UPDATE SONG INFORMATION
+    /* UPDATE SONG INFORMATION */
 
     songTitle.textContent = song.title;
     songArtist.textContent = song.artist;
 
     document.title = song.artist + " - " + song.title;
 
-    // LOAD AUDIO FILE
+    /* LOAD AUDIO FILE */
 
     audio.src = song.file.split("/").map(
       part => encodeURIComponent(part)
@@ -477,7 +552,6 @@ async function loadSong() {
     songLoaded = false;
 
     songTitle.textContent = "آهنگ پیدا نشد";
-
     songArtist.textContent = "لطفاً لینک را بررسی کنید";
 
     errorMessage.textContent =
@@ -509,7 +583,6 @@ for (let i = 0; i < BAR_COUNT; i++) {
   );
 
   waveform.appendChild(bar);
-
   bars.push(bar);
 
 }
@@ -521,7 +594,6 @@ function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
 
   const minutes = Math.floor(seconds / 60);
-
   const remaining = Math.floor(seconds % 60);
 
   return minutes + ":" +
@@ -568,6 +640,8 @@ playButton.addEventListener("click", async () => {
     try {
 
       await audio.play();
+
+      errorMessage.style.display = "none";
 
     } catch (error) {
 
